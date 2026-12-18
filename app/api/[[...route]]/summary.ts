@@ -3,7 +3,7 @@ import { accounts, categories, transactions } from "@/db/schema";
 import { calculatePercentageChange, fillMissingDays } from "@/lib/utils";
 import { clerkMiddleware, getAuth } from "@hono/clerk-auth";
 import { zValidator } from "@hono/zod-validator";
-import { subDays, parse, differenceInDays } from "date-fns";
+import { subDays, parse, differenceInDays, startOfDay, endOfDay } from "date-fns";
 import { and, eq, gte, lte, sql, sum,lt, desc } from "drizzle-orm";
 import { Hono } from "hono";
 import {z} from "zod";
@@ -32,17 +32,21 @@ const app = new Hono()
         const defaultTo = new Date();
         const defaultFrom = subDays(defaultTo, 30);
 
-        const startDate = from
-        ? parse(from, "yyyy-MM-dd", new Date())
-        : defaultFrom;
+        const startDate = startOfDay(
+          from
+            ? parse(from, "yyyy-MM-dd", new Date())
+            : defaultFrom,
+        );
 
-        const endDate = to
-        ? parse(to, "yyyy-MM-dd", new Date())
-        : defaultTo;
+        const endDate = endOfDay(
+          to
+            ? parse(to, "yyyy-MM-dd", new Date())
+            : defaultTo,
+        );
 
         const periodLength = differenceInDays(endDate, startDate) + 1;
-        const lastPeriodStart = subDays(startDate, periodLength);
-        const lastPeriodEnd = subDays(endDate, periodLength);
+        const lastPeriodStart = startOfDay(subDays(startDate, periodLength));
+        const lastPeriodEnd = endOfDay(subDays(endDate, periodLength));
 
         async function fetchFinancialData(
         userId: string,

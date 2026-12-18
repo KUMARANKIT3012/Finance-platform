@@ -28,10 +28,14 @@ export function calculatePercentageChange(
   previous: number,
 ) {
   if (previous === 0) {
-    return previous === current ? 0 : 100;
+    if (current === previous) {
+      return 0;
+    }
+
+    return current > 0 ? 100 : -100;
   }
 
-  return ((current - previous) / previous) * 100;
+  return ((current - previous) / Math.abs(previous)) * 100;
 }
 
 export function fillMissingDays(
@@ -99,6 +103,7 @@ export function formatPercentage(
 ) {
   const result = new Intl.NumberFormat("en-IN", {
     style: "percent",
+    maximumFractionDigits: 1,
   }).format(value / 100);
 
   if (options.addPrefix && value > 0) {

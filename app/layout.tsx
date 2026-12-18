@@ -4,6 +4,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import "./globals.css";
 import { QueryProviders } from "@/providers/query-provider";
 import { SheetProvider } from "@/providers/sheet-provider";
+import { ThemeProvider } from "@/providers/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { SubscriptionModal } from "@/features/subscriptions/components/subscription-modal";
 
@@ -29,17 +30,24 @@ export default function RootLayout({
 }>) {
   return (
     <ClerkProvider>
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <QueryProviders>
-          <SheetProvider />
-          <SubscriptionModal />
-          <Toaster />
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <QueryProviders>
+            <SheetProvider />
+            <SubscriptionModal />
+            <Toaster />
 
-        {children}
-        </QueryProviders>
+            {children}
+          </QueryProviders>
+        </ThemeProvider>
       </body>
     </html>
     </ClerkProvider>

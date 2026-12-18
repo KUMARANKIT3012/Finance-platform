@@ -182,8 +182,9 @@ const app = new Hono()
               (account) => account.plaidId === transaction.account_id
             );
 
+            // Plaid reports debits as positive and credits as negative; invert to match app convention
             const amountInMiliunits = convertAmountToMiliunits(
-              transaction.amount
+              -transaction.amount
             );
 
             const categoryName =

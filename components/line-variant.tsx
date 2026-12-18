@@ -21,8 +21,8 @@ type Props = {
 export const LineVariant = ({ data }: Props) => {
   return (
     <ResponsiveContainer width="100%" height={350}>
-      <LineChart data={data}>
-        <CartesianGrid strokeDasharray="3 3" />
+      <LineChart data={data} margin={{ top: 10, right: 12, left: 12, bottom: 0 }}>
+        <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
         <XAxis
           axisLine={false}
           tickLine={false}
@@ -30,6 +30,7 @@ export const LineVariant = ({ data }: Props) => {
           tickFormatter={(value) => format(value, "dd MMM")}
           style={{ fontSize: "12px" }}
           tickMargin={16}
+          minTickGap={12}
         />
         <Tooltip content={<CustomTooltip />} />
         <Line

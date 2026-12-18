@@ -7,7 +7,7 @@ import {
   Tooltip
 } from "recharts";
 
-import { formatPercentage } from "@/lib/utils";
+import { formatCurrency } from "@/lib/utils";
 import { CategoryTooltip } from "@/components/category-tooltip";
 
 const COLORS = ["#0062FF", "#12C6FF", "#FF647F", "#FF9354"];
@@ -26,11 +26,11 @@ export const PieVariant = ({ data }: Props) => {
         <Legend
           layout="horizontal"
           verticalAlign="bottom" 
-          align="right"
+          align="center"
           iconType="circle"
           content={({ payload }: any) => {
             return (
-              <ul className="flex flex-col space-y-2">
+              <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-2">
                 {payload.map((entry: any, index: number) => (
                   <li 
                     key={`item-${index}`}
@@ -45,7 +45,7 @@ export const PieVariant = ({ data }: Props) => {
                         {entry.value}
                       </span>
                       <span className="text-sm">
-                        ₹{entry.payload.value.toLocaleString("en-IN")}
+                        {formatCurrency(entry.payload.value)}
                       </span>
                     </div>
                   </li>
@@ -58,9 +58,9 @@ export const PieVariant = ({ data }: Props) => {
         <Pie
           data={data}
           cx="50%"
-          cy="50%"
-          outerRadius={90}
-          innerRadius={60}
+          cy="48%"
+          outerRadius={100}
+          innerRadius={64}
           paddingAngle={2}
           fill="#8884d8"
           dataKey="value"

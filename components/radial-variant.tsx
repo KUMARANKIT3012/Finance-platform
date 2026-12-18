@@ -3,9 +3,11 @@ import {
   RadialBarChart,
   Legend, 
   ResponsiveContainer,
+  Tooltip,
 } from "recharts";
 
 import { formatCurrency } from "@/lib/utils";
+import { CategoryTooltip } from "@/components/category-tooltip";
 
 const COLORS = ["#0062FF", "#12C6FF", "#FF647F", "#FF9354"];
 
@@ -21,32 +23,29 @@ export const RadialVariant = ({ data }: Props) => {
     <ResponsiveContainer width="100%" height={350}>
       <RadialBarChart
         cx="50%"
-        cy="30%"
-        barSize={10}
-        innerRadius="90%" 
-        outerRadius="40%"
+        cy="46%"
+        barSize={16}
+        innerRadius="45%" 
+        outerRadius="88%"
         data={data.map((item, index) => ({
           ...item,
           fill: COLORS[index % COLORS.length]
         }))}
       >
         <RadialBar
-          label={{ 
-            position: "insideStart", 
-            fill: "#fff",
-            fontSize: "12px"
-          }}
-          background
+          background={{ fill: "var(--muted)" }}
           dataKey="value"
+          cornerRadius={8}
         />
+        <Tooltip content={<CategoryTooltip />} />
         <Legend
           layout="horizontal"
           verticalAlign="bottom" 
-          align="right"
+          align="center"
           iconType="circle"
           content={({ payload }: any) => {
             return (
-              <ul className="flex flex-col space-y-2">
+              <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-2">
                 {payload.map((entry: any, index: number) => (
                   <li 
                     key={`item-${index}`}

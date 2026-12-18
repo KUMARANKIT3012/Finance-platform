@@ -4,8 +4,11 @@ import {
   PolarRadiusAxis, 
   Radar, 
   RadarChart, 
-  ResponsiveContainer
+  ResponsiveContainer,
+  Tooltip
 } from "recharts";
+
+import { CategoryTooltip } from "@/components/category-tooltip";
 
 type Props = {
   data?: {
@@ -20,12 +23,13 @@ export const RadarVariant = ({ data }: Props) => {
         <RadarChart
           cx="50%"
           cy="50%"
-          outerRadius="60%"
+          outerRadius="75%"
           data={data}
         >
-          <PolarGrid />
+          <PolarGrid stroke="var(--border)" />
           <PolarAngleAxis style={{ fontSize: "12px" }} dataKey="name" />
           <PolarRadiusAxis style={{ fontSize: "12px" }} />
+          <Tooltip content={<CategoryTooltip />} />
           <Radar dataKey="value" stroke="#3b82f6" fill="#3b82f6" fillOpacity={0.6} />
         </RadarChart>
     </ResponsiveContainer>
