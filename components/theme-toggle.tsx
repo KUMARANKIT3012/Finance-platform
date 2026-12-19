@@ -21,7 +21,7 @@ export function ThemeToggle() {
           variant="outline"
           size="icon"
           aria-label="Toggle theme"
-          className="h-9 w-9 bg-white/10 hover:bg-white/20 hover:text-white border-none focus-visible:ring-offset-0 focus-visible:ring-transparent outline-none text-white focus:bg-white/30 transition"
+          className="h-9 w-9 bg-white/10 dark:bg-white/10 hover:bg-white/20 dark:hover:bg-white/20 hover:text-white border-none dark:border-none focus-visible:ring-offset-0 focus-visible:ring-transparent outline-none text-white focus:bg-white/30 dark:focus:bg-white/30 transition"
         >
           <Sun className="size-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
           <Moon className="absolute size-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />

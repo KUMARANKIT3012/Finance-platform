@@ -9,30 +9,30 @@ import { ThemeToggle } from "@/components/theme-toggle"
 
 export const Header = () => {
     return (
-        <header className="bg-gradient-to-b from-blue-700 to-blue-500 dark:from-blue-950 dark:to-blue-800 px-4 py-8 lg:px-14 pb-36">
-        <div className="max-w-screen-2xl mx-auto">
-            <div className="w-full flex items-center justify-between mb-14">
-            <div className="flex items-center lg:gap-x-16">
-                <HeaderLogo />
-                <Navigation />
+        <header className="bg-gradient-to-b from-blue-700 to-blue-500 dark:from-[#0a36bb] dark:to-[#033fb7] px-4 py-8 lg:px-14 pb-36">
+            <div className="max-w-screen-2xl mx-auto">
+                <div className="w-full flex items-center justify-between mb-14">
+                    <div className="flex items-center lg:gap-x-16">
+                        <HeaderLogo />
+                        <Navigation />
+                    </div>
+
+                    <div className="flex items-center gap-x-3">
+                        <ThemeToggle />
+
+                        <ClerkLoaded>
+                            <UserButton afterSignOutUrl="/" />
+                        </ClerkLoaded>
+
+                        <ClerkLoading>
+                            <Loader2 className="animate-spin size-8 text-slate-400" />
+                        </ClerkLoading>
+                    </div>
+                </div>
+
+                <WelcomeMsg />
+                <Filters />
             </div>
-
-            <div className="flex items-center gap-x-3">
-              <ThemeToggle />
-
-              <ClerkLoaded>
-              <UserButton afterSignOutUrl="/" />
-              </ClerkLoaded>
-
-              <ClerkLoading>
-                  <Loader2 className="animate-spin size-8 text-slate-400" />
-              </ClerkLoading>
-            </div>
-            </div>
-
-            <WelcomeMsg />
-            <Filters />
-        </div>
         </header>
     )
 }
